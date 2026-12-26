@@ -1,0 +1,20 @@
+{
+  "name": "jump-rope-kids",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/stage-mediapipe.mjs",
+    "predev": "node scripts/stage-mediapipe.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/stage-mediapipe.mjs",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.5.0"
+  }
+}

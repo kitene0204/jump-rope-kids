@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>폴짝폴짝 줄넘기 학교 — 웹캠 모션 줄넘기 배움터</title>
+    <meta
+      name="description"
+      content="아이들이 웹캠 모션 인식으로 개인 줄넘기, 2단 넘기, 엑스자 넘기, 긴줄넘기의 점프 타이밍과 자세를 재미있게 배우는 첫 줄넘기 교실"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f36335" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="폴짝폴짝 줄넘기 학교" />
+    <meta property="og:title" content="폴짝폴짝 줄넘기 학교 — 웹캠 모션 줄넘기 배움터" />
+    <meta
+      property="og:description"
+      content="아이들이 웹캠 모션 인식으로 개인 줄넘기, 2단 넘기, 엑스자 넘기, 긴줄넘기의 점프 타이밍과 자세를 재미있게 배우는 첫 줄넘기 교실"
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="폴짝폴짝 줄넘기 학교 — 웹캠 모션 줄넘기 배움터" />
+    <meta
+      name="twitter:description"
+      content="아이들이 웹캠 모션 인식으로 개인 줄넘기, 2단 넘기, 엑스자 넘기, 긴줄넘기의 점프 타이밍과 자세를 재미있게 배우는 첫 줄넘기 교실"
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+              <circle cx="20" cy="20" r="18" fill="hsl(40, 96%, 60%)" />
+              <path
+                d="M9 27C9 14 31 14 31 27"
+                stroke="hsl(14, 88%, 52%)"
+                stroke-width="3.6"
+                stroke-linecap="round"
+              />
+              <circle cx="20" cy="17.5" r="4" fill="hsl(218, 36%, 18%)" />
+              <path
+                d="M20 22V28M20 28L16 32M20 28L24 32M15 24.5H25"
+                stroke="hsl(218, 36%, 18%)"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>폴짝폴짝 줄넘기 학교</h1>
+            <p class="brand-sub">캠으로 모션을 보고 배우는 우리 아이 첫 줄넘기 교실</p>
+          </div>
+        </div>
+
+        <nav class="mode-tabs" aria-label="줄넘기 종목">
+          <button type="button" id="mode-single" class="mode-tab is-active" data-mode="single">
+            <span class="tab-emoji" aria-hidden="true">🏃</span>
+            <span>개인 줄넘기</span>
+          </button>
+          <button type="button" id="mode-double" class="mode-tab" data-mode="double">
+            <span class="tab-emoji" aria-hidden="true">🔥</span>
+            <span>2단 넘기</span>
+          </button>
+          <button type="button" id="mode-crisscross" class="mode-tab" data-mode="crisscross">
+            <span class="tab-emoji" aria-hidden="true">🙅</span>
+            <span>엑스자 넘기</span>
+          </button>
+          <button type="button" id="mode-longrope" class="mode-tab" data-mode="longrope">
+            <span class="tab-emoji" aria-hidden="true">🤸</span>
+            <span>긴줄넘기</span>
+          </button>
+        </nav>
+
+        <div class="header-audio">
+          <button
+            type="button"
+            id="btn-sfx-toggle"
+            class="icon-pill is-on"
+            aria-pressed="true"
+            title="줄 소리와 성공 효과음 켜기/끄기"
+          >
+            효과음 켜짐
+          </button>
+          <button
+            type="button"
+            id="btn-voice-toggle"
+            class="icon-pill is-on"
+            aria-pressed="true"
+            title="선생님 음성 코칭 켜기/끄기"
+          >
+            음성 코칭 켜짐
+          </button>
+        </div>
+      </header>
+
+      <main class="app-layout">
+        <section class="stage-column" aria-label="줄넘기 연습 무대">
+          <div class="stage-frame" id="stage-container">
+            <video id="webcam-video" playsinline muted autoplay></video>
+            <canvas id="stage-canvas" aria-label="줄넘기 시뮬레이션 및 웹캠 모션 화면"></canvas>
+
+            <div class="stage-hud">
+              <div class="hud-left">
+                <div id="submode-bar" class="submode-bar" role="group" aria-label="세부 연습 모드"></div>
+                <div id="cadence-pill" class="cadence-pill" aria-live="polite" hidden></div>
+              </div>
+
+              <div class="hud-stats" aria-label="현재 점수">
+                <div class="stat-pill">
+                  <span class="stat-label">성공</span>
+                  <strong id="stat-jumps" class="stat-value">0</strong>
+                </div>
+                <div class="stat-pill is-combo">
+                  <span class="stat-label">연속</span>
+                  <strong id="stat-combo" class="stat-value">0</strong>
+                </div>
+                <div class="stat-pill is-best">
+                  <span class="stat-label">최고</span>
+                  <strong id="stat-best" class="stat-value">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <div id="coaching-banner" class="coaching-banner" role="status" aria-live="assertive" hidden>
+              <strong id="coaching-banner-title"></strong>
+              <span id="coaching-banner-sub"></span>
+            </div>
+
+            <div id="welcome-overlay" class="welcome-overlay">
+              <div class="welcome-sheet">
+                <p class="welcome-kicker">처음 뛰는 친구도 걱정 없어요!</p>
+                <h2>어떻게 줄넘기를 배워볼까요?</h2>
+                <p class="welcome-desc">
+                  웹캠 앞에 전신이 보이게 서서 직접 폴짝 뛰거나, 먼저 연습 캐릭터로
+                  줄 내려오는 타이밍과 걸리는 이유를 익혀볼 수 있어요.
+                </p>
+
+                <div class="welcome-actions">
+                  <button type="button" id="btn-start-camera" class="btn-entry is-primary">
+                    <span class="btn-entry-icon" aria-hidden="true">📷</span>
+                    <span class="btn-entry-body">
+                      <strong>카메라 켜고 몸으로 뛰기</strong>
+                      <small>발·손목·어깨 움직임을 실시간으로 인식해요</small>
+                    </span>
+                  </button>
+                  <button type="button" id="btn-start-sim" class="btn-entry is-secondary">
+                    <span class="btn-entry-icon" aria-hidden="true">🎮</span>
+                    <span class="btn-entry-body">
+                      <strong>캐릭터로 먼저 박자 익히기</strong>
+                      <small>키보드나 버튼으로 점프 타이밍을 연습해요</small>
+                    </span>
+                  </button>
+                </div>
+
+                <div id="camera-notice" class="camera-notice" role="alert" hidden>
+                  <strong id="camera-notice-title">카메라를 열 수 없어요</strong>
+                  <p id="camera-notice-text"></p>
+                  <button type="button" id="btn-notice-sim" class="notice-fallback-btn">
+                    🎮 연습 캐릭터 모드로 바로 시작하기
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="floating-camera-error" class="floating-camera-error" role="alert" hidden>
+              <div>
+                <strong id="floating-error-title">카메라 연결 안내</strong>
+                <p id="floating-error-desc"></p>
+              </div>
+              <button type="button" id="btn-floating-sim" class="notice-fallback-btn">
+                연습 캐릭터로 전환
+              </button>
+            </div>
+          </div>
+
+          <div class="control-dock" aria-label="줄넘기 조작 도구">
+            <div class="dock-row">
+              <button type="button" id="btn-play-toggle" class="dock-btn is-accent">
+                ⏸ 잠깐 멈춤
+              </button>
+
+              <div class="segmented" role="group" aria-label="입력 방식">
+                <button type="button" id="btn-input-camera" class="seg-btn" data-input="camera">
+                  📷 웹캠 모션
+                </button>
+                <button type="button" id="btn-input-sim" class="seg-btn is-active" data-input="simulator">
+                  🎮 연습 캐릭터
+                </button>
+              </div>
+
+              <button type="button" id="btn-turn-mode" class="dock-btn" title="자동 회전과 손목 회전 전환">
+                🔄 박자 자동 회전
+              </button>
+            </div>
+
+            <div class="dock-row">
+              <div class="speed-group" role="group" aria-label="줄 속도">
+                <span class="dock-label">속도</span>
+                <button type="button" id="speed-slowest" class="speed-btn" data-speed="slowest">
+                  🐢 아주 천천히
+                </button>
+                <button type="button" id="speed-slow" class="speed-btn is-active" data-speed="slow">
+                  🐥 천천히
+                </button>
+                <button type="button" id="speed-normal" class="speed-btn" data-speed="normal">
+                  🐰 보통
+                </button>
+                <button type="button" id="speed-fast" class="speed-btn" data-speed="fast">
+                  ⚡ 빠르게
+                </button>
+              </div>
+
+              <div class="dock-utils">
+                <button type="button" id="btn-ring-toggle" class="dock-btn is-toggled" aria-pressed="true">
+                  🎯 바닥 타이밍 원 켜짐
+                </button>
+                <button type="button" id="btn-calibrate" class="dock-btn">
+                  📏 키·바닥 다시 맞추기
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="sim-controls" class="sim-pad" aria-label="연습 캐릭터 조작 버튼">
+            <button type="button" id="btn-sim-jump" class="pad-btn is-jump">
+              <strong>폴짝! 점프</strong>
+              <kbd>Space / ↑</kbd>
+            </button>
+            <button type="button" id="btn-sim-highjump" class="pad-btn is-high">
+              <strong>높~이 점프 (2단용)</strong>
+              <kbd>Shift / W</kbd>
+            </button>
+            <button type="button" id="btn-sim-cross" class="pad-btn is-cross" aria-pressed="false">
+              <strong>팔 엑스자 교차</strong>
+              <kbd>X</kbd>
+            </button>
+            <div class="pad-move-pair">
+              <button type="button" id="btn-sim-left" class="pad-btn is-move" aria-label="왼쪽 이동">
+                <strong>⬅ 왼쪽</strong>
+                <kbd>←</kbd>
+              </button>
+              <button type="button" id="btn-sim-right" class="pad-btn is-move" aria-label="오른쪽 이동">
+                <strong>오른쪽 ➡</strong>
+                <kbd>→</kbd>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="coach-column" aria-label="실시간 코칭 패널">
+          <section class="coach-card" id="monitor-card">
+            <div class="card-head">
+              <h2>실시간 자세 &amp; 발 높이</h2>
+              <span id="badge-tracking" class="status-chip">대기 중</span>
+            </div>
+
+            <div class="pose-chips">
+              <div class="mini-info">
+                <span class="mini-label">팔 모양</span>
+                <strong id="badge-arms">팔 벌림</strong>
+              </div>
+              <div class="mini-info">
+                <span class="mini-label">위치 구역</span>
+                <strong id="badge-zone">중앙 점프존</strong>
+              </div>
+            </div>
+
+            <div class="clearance-meter">
+              <div class="clearance-head">
+                <span>바닥에서 뜬 높이</span>
+                <strong id="meter-clearance-text">0%</strong>
+              </div>
+              <div class="meter-track" aria-hidden="true">
+                <div id="meter-clearance-fill" class="meter-fill"></div>
+                <div id="meter-threshold-line" class="meter-threshold">
+                  <span>통과선</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="foot-row">
+              <div class="foot-pill" id="foot-left-status">
+                <span class="foot-name">왼발</span>
+                <strong class="foot-state">바닥</strong>
+              </div>
+              <div class="foot-pill" id="foot-right-status">
+                <span class="foot-name">오른발</span>
+                <strong class="foot-state">바닥</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="coach-card" id="diagnosis-card">
+            <div class="card-head">
+              <h2>방금 점프 타이밍 진단</h2>
+              <span id="diagnosis-badge" class="status-chip">준비</span>
+            </div>
+
+            <div class="timing-gauge" aria-label="점프 타이밍 빠름/정확/늦음 게이지">
+              <div class="timing-scale">
+                <span>일찍</span>
+                <span>퍼펙트!</span>
+                <span>늦음</span>
+              </div>
+              <div class="timing-bar">
+                <div class="timing-sweetspot"></div>
+                <div id="timing-needle" class="timing-needle"></div>
+              </div>
+            </div>
+
+            <div class="diagnosis-body">
+              <strong id="diagnosis-title">줄을 돌려 첫 점프를 해보세요!</strong>
+              <p id="diagnosis-detail">
+                바닥 타이밍 원이 초록색으로 모일 때 두 발을 모아 가볍게 폴짝 뛰어봐요.
+              </p>
+            </div>
+          </section>
+
+          <section class="coach-card" id="lesson-card">
+            <div class="card-head">
+              <h2>처음 배우는 3단계 비법</h2>
+              <span id="lesson-mode-label" class="status-chip is-sky">개인 줄넘기</span>
+            </div>
+            <ol id="lesson-list" class="lesson-list"></ol>
+          </section>
+
+          <section class="coach-card" id="mission-card">
+            <div class="card-head">
+              <h2>오늘의 도전 도장판</h2>
+              <span id="mission-progress-label" class="status-chip is-amber">0 / 3</span>
+            </div>
+            <div class="stamp-grid">
+              <div class="stamp-item" id="stamp-1">
+                <div class="stamp-circle" aria-hidden="true">☆</div>
+                <span class="stamp-title">첫 성공</span>
+              </div>
+              <div class="stamp-item" id="stamp-2">
+                <div class="stamp-circle" aria-hidden="true">☆</div>
+                <span class="stamp-title">연속 3회</span>
+              </div>
+              <div class="stamp-item" id="stamp-3">
+                <div class="stamp-circle" aria-hidden="true">☆</div>
+                <span class="stamp-title">연속 10회</span>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
