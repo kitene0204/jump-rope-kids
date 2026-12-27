@@ -88,6 +88,14 @@
             <span class="tab-emoji" aria-hidden="true">🤸</span>
             <span>긴줄넘기</span>
           </button>
+          <button type="button" id="mode-rps" class="mode-tab" data-mode="rps">
+            <span class="tab-emoji" aria-hidden="true">✌️</span>
+            <span>가위바위보 뛰기</span>
+          </button>
+          <button type="button" id="mode-music" class="mode-tab" data-mode="music">
+            <span class="tab-emoji" aria-hidden="true">🎵</span>
+            <span>음악줄넘기</span>
+          </button>
         </nav>
 
         <div class="header-audio">
@@ -190,9 +198,101 @@
                 연습 캐릭터로 전환
               </button>
             </div>
+
+            <!-- 가위바위보 뛰기 전용 무대 -->
+            <div id="rps-stage" class="special-stage rps-stage" hidden>
+              <div class="special-topbar">
+                <div class="special-badges">
+                  <div class="stat-pill">
+                    <span class="stat-label">남은 시간</span>
+                    <strong id="rps-time" class="stat-value">00:30</strong>
+                  </div>
+                  <div class="stat-pill is-combo">
+                    <span class="stat-label">바뀐 횟수</span>
+                    <strong id="rps-count" class="stat-value">0</strong>
+                  </div>
+                </div>
+                <div class="next-preview-pill">
+                  <span class="next-preview-label">다음 예고</span>
+                  <strong id="rps-next-preview">✌️ 가위</strong>
+                </div>
+              </div>
+
+              <div class="rps-main">
+                <div id="rps-card" class="rps-card is-rock">
+                  <div class="rps-hand-col">
+                    <span id="rps-emoji" class="rps-emoji" aria-hidden="true">✊</span>
+                    <strong id="rps-name" class="rps-name">바위</strong>
+                  </div>
+                  <div class="rps-foot-col">
+                    <div id="rps-foot-svg" class="rps-foot-diagram" aria-hidden="true"></div>
+                    <strong id="rps-foot-title" class="rps-foot-title">두 발 모으기</strong>
+                    <p id="rps-foot-desc" class="rps-foot-desc">두 발을 바위처럼 단단하게 딱 모아 뛰어요!</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="special-beatbar">
+                <div id="rps-beat-dots" class="beat-dots" aria-label="박자 표시">
+                  <span class="beat-dot is-accent">1</span>
+                  <span class="beat-dot">2</span>
+                </div>
+                <span id="rps-status-text" class="beat-status-text">시작하기를 누르면 박자에 맞춰 바뀌어요!</span>
+              </div>
+            </div>
+
+            <!-- 음악줄넘기 전용 무대 -->
+            <div id="music-stage" class="special-stage music-stage" hidden>
+              <div class="special-topbar">
+                <div class="special-badges">
+                  <div class="stat-pill">
+                    <span class="stat-label">남은 시간</span>
+                    <strong id="music-time" class="stat-value">01:00</strong>
+                  </div>
+                  <div class="stat-pill is-combo">
+                    <span class="stat-label">완료 스텝</span>
+                    <strong id="music-completed" class="stat-value">0</strong>
+                  </div>
+                  <div class="stat-pill is-best">
+                    <span class="stat-label">박자</span>
+                    <strong id="music-bpm-badge" class="stat-value">116</strong>
+                  </div>
+                </div>
+                <div class="next-preview-pill">
+                  <span class="next-preview-label">다음 스텝</span>
+                  <strong id="music-next-preview">🏃 번갈아뛰기</strong>
+                </div>
+              </div>
+
+              <div class="music-main">
+                <div id="music-step-card" class="music-step-card">
+                  <div class="music-step-head">
+                    <span id="music-step-diff" class="diff-badge is-beginner">초급</span>
+                    <span id="music-step-beat-label" class="music-beat-label">준비 중</span>
+                  </div>
+                  <div class="music-step-hero">
+                    <span id="music-step-emoji" class="music-step-emoji" aria-hidden="true">🦶</span>
+                    <div class="music-step-copy">
+                      <strong id="music-step-name" class="music-step-name">양발뛰기</strong>
+                      <p id="music-step-desc" class="music-step-desc">
+                        두 발을 가지런히 모으고 한 박자에 한 번씩 가볍게 폴짝 뛰어요.
+                      </p>
+                      <p id="music-step-tip" class="music-step-tip">
+                        💡 무릎을 살짝 굽혀 발 앞꿈치로 톡톡 착지해요.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="special-beatbar">
+                <div id="music-beat-dots" class="beat-dots is-music" aria-label="음악 박자 표시"></div>
+                <span id="music-status-text" class="beat-status-text">시작하기를 누르면 음악 박자에 맞춰 스텝이 바뀌어요!</span>
+              </div>
+            </div>
           </div>
 
-          <div class="control-dock" aria-label="줄넘기 조작 도구">
+          <div id="standard-dock" class="control-dock" aria-label="줄넘기 조작 도구">
             <div class="dock-row">
               <button type="button" id="btn-play-toggle" class="dock-btn is-accent">
                 ⏸ 잠깐 멈춤
@@ -264,6 +364,132 @@
               </button>
             </div>
           </div>
+
+          <!-- 가위바위보 뛰기 조작 도구 -->
+          <div id="rps-dock" class="control-dock" aria-label="가위바위보 뛰기 조작 도구" hidden>
+            <div class="dock-row">
+              <div class="dock-utils">
+                <button type="button" id="btn-rps-toggle" class="dock-btn is-start">
+                  ▶ 시작하기
+                </button>
+                <button type="button" id="btn-rps-reset" class="dock-btn">
+                  ↺ 처음부터
+                </button>
+                <button type="button" id="btn-rps-flash" class="dock-btn is-toggled" aria-pressed="true">
+                  ✨ 박자 깜빡임 켜짐
+                </button>
+              </div>
+
+              <div class="speed-group" role="group" aria-label="가위바위보 제한 시간">
+                <span class="dock-label">시간</span>
+                <button type="button" class="rps-duration-btn speed-btn is-active" data-duration="30">
+                  30초
+                </button>
+                <button type="button" class="rps-duration-btn speed-btn" data-duration="60">
+                  60초
+                </button>
+                <button type="button" class="rps-duration-btn speed-btn" data-duration="0">
+                  자유
+                </button>
+              </div>
+            </div>
+
+            <div class="dock-row">
+              <div class="speed-group" role="group" aria-label="가위바위보 박자 속도">
+                <span class="dock-label">박자 속도</span>
+                <button type="button" class="rps-speed-btn speed-btn" data-rps-speed="slow">
+                  🐢 느리게
+                </button>
+                <button type="button" class="rps-speed-btn speed-btn is-active" data-rps-speed="normal">
+                  🐰 보통
+                </button>
+                <button type="button" class="rps-speed-btn speed-btn" data-rps-speed="fast">
+                  ⚡ 빠르게
+                </button>
+              </div>
+              <span class="dock-hint">가위: 앞뒤 · 바위: 모으기 · 보: 좌우 벌리기</span>
+            </div>
+          </div>
+
+          <!-- 음악줄넘기 조작 도구 -->
+          <div id="music-dock" class="control-dock" aria-label="음악줄넘기 조작 도구" hidden>
+            <div class="dock-row">
+              <div class="dock-utils">
+                <button type="button" id="btn-music-toggle" class="dock-btn is-start">
+                  ▶ 음악 연습 시작
+                </button>
+                <button type="button" id="btn-music-reset" class="dock-btn">
+                  ↺ 처음부터
+                </button>
+                <button type="button" id="btn-music-flash" class="dock-btn is-toggled" aria-pressed="true">
+                  ✨ 박자 깜빡임 켜짐
+                </button>
+              </div>
+
+              <div class="speed-group" role="group" aria-label="음악 연습 시간">
+                <span class="dock-label">시간</span>
+                <button type="button" class="music-duration-btn speed-btn is-active" data-music-duration="60">
+                  60초
+                </button>
+                <button type="button" class="music-duration-btn speed-btn" data-music-duration="120">
+                  2분
+                </button>
+                <button type="button" class="music-duration-btn speed-btn" data-music-duration="0">
+                  자유
+                </button>
+              </div>
+            </div>
+
+            <div class="dock-row">
+              <div class="speed-group" role="group" aria-label="음악 박자 속도">
+                <span class="dock-label">박자 속도</span>
+                <button type="button" class="music-speed-btn speed-btn" data-music-speed="slow">
+                  🐢 느리게
+                </button>
+                <button type="button" class="music-speed-btn speed-btn is-active" data-music-speed="normal">
+                  🐰 보통
+                </button>
+                <button type="button" class="music-speed-btn speed-btn" data-music-speed="fast">
+                  ⚡ 빠르게
+                </button>
+              </div>
+
+              <div class="speed-group" role="group" aria-label="스텝 전환 박자">
+                <span class="dock-label">스텝 전환</span>
+                <button type="button" class="music-beats-btn speed-btn" data-music-beats="4">
+                  4박자마다
+                </button>
+                <button type="button" class="music-beats-btn speed-btn is-active" data-music-beats="8">
+                  8박자마다
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 음악줄넘기 스텝 도감 -->
+          <section id="music-catalog-panel" class="music-catalog-panel" aria-label="음악줄넘기 스텝 목록" hidden>
+            <div class="catalog-head">
+              <div>
+                <h2>음악줄넘기 스텝 도감</h2>
+                <p class="catalog-sub">스텝을 누르면 바로 연습할 수 있고, 음악 박자에 맞춰 순서대로 바뀌어요.</p>
+              </div>
+              <div class="speed-group" role="group" aria-label="난이도 필터">
+                <button type="button" class="music-filter-btn speed-btn is-active" data-filter="all">
+                  전체 (12)
+                </button>
+                <button type="button" class="music-filter-btn speed-btn" data-filter="beginner">
+                  초급
+                </button>
+                <button type="button" class="music-filter-btn speed-btn" data-filter="intermediate">
+                  중급
+                </button>
+                <button type="button" class="music-filter-btn speed-btn" data-filter="advanced">
+                  고급
+                </button>
+              </div>
+            </div>
+            <div id="music-step-grid" class="music-step-grid"></div>
+          </section>
         </section>
 
         <aside class="coach-column" aria-label="실시간 코칭 패널">
